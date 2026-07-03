@@ -18,6 +18,7 @@ import {
   SpGlazeWmWorkspaces,
   SpMenuBar,
   type SpGlazeWmBindingModeConfig,
+  SpMedia,
 } from "@rice-the-spire";
 import { createProviderGroup, type SystrayIcon } from "zebar";
 import type { SpWorkspaceConfig } from "../../components/SpWorkspace";
@@ -80,7 +81,9 @@ const Widget = () => {
               <SpGlazeWmBindingModes configMap={bindingModes} showAlways />
             </SpToolbar>
           </div>
-          <div className="column"></div>
+          <div className="column">
+            <SpMedia />
+          </div>
           <div className="column">
             <SpSystemTray
               iconLimit={3}
@@ -88,7 +91,6 @@ const Widget = () => {
               expandDirection="start"
               expandFloating
             />
-
             <SpToolbar
               className="statuses anchor-tooltips-inline-end margin-block-start"
               aria-label="Statuses"
@@ -96,6 +98,11 @@ const Widget = () => {
               <SpDateTime />
               <SpAudio />
               <SpWeather />
+            </SpToolbar>
+            <SpToolbar
+              className="anchor-tooltips-inline-end margin-block-start"
+              aria-label="Resources"
+            >
               <SpBattery />
               <SpMemory />
               <SpFullestDisk />

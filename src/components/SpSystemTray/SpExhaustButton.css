@@ -10,4 +10,13 @@
     height: var(--item-size);
     position: absolute;
   }
+
+  .sp-button--toggle:not(.sp-button--inverted)
+    &:is([aria-pressed="false"], [aria-expanded="false"]),
+  .sp-button--toggle.sp-button--inverted
+    &:is([aria-pressed="true"], [aria-expanded="true"]) {
+    .sp-outlined-text {
+      filter: grayscale(1);
+    }
+  }
 }

@@ -9,7 +9,7 @@
 
   .sp-workspace__button {
     color: #d8c5a6;
-    -webkit-text-stroke-color: #2a2521;
+    -webkit-text-stroke-color: var(--map-circle-color);
     min-width: calc(var(--graphic-scale) * var(--max-node-width));
     justify-content: start;
     align-items: end;

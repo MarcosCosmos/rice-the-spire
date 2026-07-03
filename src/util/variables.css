@@ -23,13 +23,15 @@
   --keyword-text-color: #efc851;
   --upgrade-text-color: #7efd01;
   --variable-text-color: #87ceeb;
-  --normal-stroke-color: #373737;
+  --plain-stroke-color: #373737;
   --red-stroke-color: #881f20;
   --exhaust-stroke-color: #341f2f;
-  --bar-stroke-color: #1c2b31;
+  --bar-stroke-color: rgb(28, 43, 49);
   --button-stroke-color: #a16d15;
   --legend-keyword-text-color: #15293e;
   --legend-text-color: #294667;
+
+  --normal-stroke-color: var(--bar-stroke-color);
 
   --common-text-stroke-color: #4e4a39;
   --common-plaque-text-color: #282828;

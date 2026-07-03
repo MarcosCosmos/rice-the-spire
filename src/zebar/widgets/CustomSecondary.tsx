@@ -3,19 +3,23 @@ import {
   SpireContext,
   SpToolbar,
   useRandomSpireConfig,
-  SpMedia,
   SpGlazeWmDirection,
   SpGlazeWmPause,
   SpGlazeWmBindingModes,
   SpGlazeWmWorkspaces,
   SpMenuBar,
   type SpGlazeWmBindingModeConfig,
+  SpAudio,
+  SpDateTime,
+  SpWeather,
 } from "@rice-the-spire";
 import { createProviderGroup } from "zebar";
 
 const providers = createProviderGroup({
   glazewm: { type: "glazewm" },
   media: { type: "media" },
+  weather: { type: "weather" },
+  audio: { type: "audio" },
 });
 
 const Widget = () => {
@@ -31,10 +35,7 @@ const Widget = () => {
       <SpireContext value={randomConfig}>
         <SpMenuBar>
           <div className="column">
-            <SpMedia />
-          </div>
-          <div className="column"></div>
-          <div className="column">
+            <SpGlazeWmWorkspaces />
             <SpToolbar
               className="wm-controls"
               aria-label="Window Manager controls"
@@ -44,7 +45,17 @@ const Widget = () => {
               <SpGlazeWmPause showAlways />
               <SpGlazeWmBindingModes configMap={bindingModes} showAlways />
             </SpToolbar>
-            <SpGlazeWmWorkspaces />
+          </div>
+          <div className="column"></div>
+          <div className="column">
+            <SpToolbar
+              className="statuses anchor-tooltips-inline-end margin-block-start"
+              aria-label="Statuses"
+            >
+              <SpDateTime />
+              <SpAudio />
+              <SpWeather />
+            </SpToolbar>
           </div>
         </SpMenuBar>
       </SpireContext>
