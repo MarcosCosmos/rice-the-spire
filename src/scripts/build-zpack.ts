@@ -17,12 +17,11 @@ const widgetFiles = fs
   .filter((x) => x.endsWith(".tsx"));
 for (const fileName of widgetFiles) {
   const [shortName] = fileName.split(".");
-  const lowerCaseName = shortName.toLowerCase();
   const contents = useContent
     ? fs.readFileSync(`./src/zebar/widgets/${fileName}`, "utf8")
     : shortName;
   const resultHtml = transformHtml(htmlSource, imports, contents);
-  fs.writeFileSync(`dist/${lowerCaseName}.html`, resultHtml);
+  fs.writeFileSync(`dist/${shortName}.html`, resultHtml);
   const { default: preset } = (await import(
     `../zebar/widgets/${shortName}.preset.json`,
     {
@@ -31,9 +30,9 @@ for (const fileName of widgetFiles) {
   )) as { default: object };
   resultZPackWidgets.push({
     ...baseWidget,
-    name: lowerCaseName,
-    htmlPath: `${lowerCaseName}.html`,
-    includeFiles: [`${lowerCaseName}.html`, "assets/**"],
+    name: shortName,
+    htmlPath: `${shortName}.html`,
+    includeFiles: [`${shortName}.html`, "assets/**"],
     presets: [preset],
   });
 }
