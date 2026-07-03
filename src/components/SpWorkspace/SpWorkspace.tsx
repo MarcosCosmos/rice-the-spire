@@ -35,7 +35,6 @@ export const SpWorkspace = ({
 }: SpWorkspaceProps) => {
   className ??= "";
   const mapGeometry = useMapGeometry();
-  console.log(displayName, nodeKind);
   const [underlyingNodeKind, setUnderlyingNodeKind] = useState<MapNodeKind>(
     nodeKind ?? "unknown",
   );
