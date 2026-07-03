@@ -30,6 +30,7 @@ const providers = createProviderGroup({
   memory: { type: "memory" },
   weather: { type: "weather" },
   audio: { type: "audio" },
+  media: { type: "media" },
   disk: { type: "disk" },
   network: { type: "network" },
   systray: { type: "systray" },

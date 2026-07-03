@@ -17,7 +17,6 @@ import { createProviderGroup } from "zebar";
 
 const providers = createProviderGroup({
   glazewm: { type: "glazewm" },
-  media: { type: "media" },
   weather: { type: "weather" },
   audio: { type: "audio" },
 });
