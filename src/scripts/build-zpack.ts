@@ -10,7 +10,7 @@ const resultZPackWidgets = [];
 const [htmlSource, imports, useContent] =
   process.argv[2] === "--dev"
     ? [fs.readFileSync("./src/zebar/dev.html", "utf8"), devImports, false]
-    : [fs.readFileSync("./src/zebar/prod.html", "utf8"), prodImports, true];
+    : [fs.readFileSync("./src/zebar/prod.html", "utf8"), prodImports, false];
 
 const widgetFiles = fs
   .readdirSync("./src/zebar/widgets")

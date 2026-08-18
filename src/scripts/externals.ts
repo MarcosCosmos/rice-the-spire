@@ -1,11 +1,14 @@
 import packageLock from "../../package-lock.json" with { type: "json" };
 type PackageName = keyof typeof packageLock.packages;
-const targets = Object.keys(packageLock.packages[""].dependencies);
+const targets = Object.keys(packageLock.packages[""].dependencies).filter(
+  (x) => x !== "zebar",
+);
 
 const commonImports = Object.fromEntries(
   targets.flatMap((name) => {
     const path = ("node_modules/" + name) as PackageName;
-    const version = packageLock.packages[path].version;
+    const details = packageLock.packages[path] as { version: string };
+    const version = details.version;
     return [
       [name, `https://esm.sh/${name}@${version}`],
       [`${name}/`, `https://esm.sh/${name}@${version}/`],

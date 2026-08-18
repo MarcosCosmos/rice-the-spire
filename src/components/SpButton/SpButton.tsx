@@ -37,3 +37,4 @@ export const SpButton = ({
     </div>
   );
 };
+export default SpButton;
