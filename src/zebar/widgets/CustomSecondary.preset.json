@@ -6,11 +6,12 @@
   "width": "100%",
   "height": "56px",
   "monitorSelection": {
-    "type": "secondary"
+    "type": "index",
+    "match": 0
   },
   "dockToEdge": {
-    "enabled": false,
-    "edge": null,
+    "enabled": true,
+    "edge": "top",
     "windowMargin": "0px"
   }
 }
