@@ -22,12 +22,11 @@ export const SpSwayBindingMode = ({
 }: SpSwayBindingModeProps) => {
   const zebar = useContext(ZebarContext);
   const isActive = zebar?.sway?.activeBindingMode === name || false;
-  console.log("SpSwayBindingMode", { name, isActive, showAlways });
 
   if (isActive || showAlways) {
     const resolvedPath = path ?? defaultIconPath;
     const onClick = () => {
-      void zebar?.glazewm?.runCommand(
+      void zebar?.sway?.runCommand(
         isActive ? `mode "default"` : `mode "${name}"`,
       );
     };
@@ -36,7 +35,7 @@ export const SpSwayBindingMode = ({
       <SpTooltip
         anchor={(id) => (
           <SpButton
-            className={`sp-glazewm-binding-mode sp-glazewm-binding-mode--${isActive ? "active" : "inactive"}`}
+            className={`sp-sway-binding-mode sp-sway-binding-mode--${isActive ? "active" : "inactive"}`}
             toggle
             aria-label={label}
             aria-pressed={isActive}

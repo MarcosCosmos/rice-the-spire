@@ -6,7 +6,7 @@ export interface SpSwayWorkspacesProps {
   sourceSet?: "current" | "all";
   configMap?: Record<string, SpWorkspaceConfig>;
   /**
-   * Roughly corresponds to GlazeWM's keep-alive but over all workspaces: will show on the bar even if glazewm doesn't report it.
+   * Roughly corresponds to GlazeWM's keep-alive: will show on the bar even they sway doesn't report it.
    */
   showAlways?: boolean;
 }

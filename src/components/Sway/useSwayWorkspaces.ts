@@ -22,12 +22,6 @@ export const useSwayWorkspaces = (
   if (sway) {
     const source =
       sourceSet === "current" ? sway.currentWorkspaces : sway.allWorkspaces;
-    console.log("useSwayWorkspaces", {
-      sourceSet,
-      source,
-      configMap,
-      showAlways,
-    });
 
     // we don't need to pre-empt any workspaces that genuinely exist,
     // and would not want to in case they are on a different monitor (e.g. with sourceSet == current)
@@ -47,21 +41,23 @@ export const useSwayWorkspaces = (
           ]
         : [];
 
-    const resolvedEntries = new Map<string, MixedWorkspaceConfigType>([
-      ...uninitialised,
-      ...source.map((workspace): [string, MixedWorkspaceConfigType] => {
-        const config = configMap?.[workspace.name];
-        return [
-          workspace.name,
-          {
-            ...workspace,
-            ...config,
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-            displayName: workspace.name ?? config?.displayName,
-          },
-        ];
-      }),
-    ]);
+    const resolvedEntries = [
+      ...new Map<string, MixedWorkspaceConfigType>([
+        ...uninitialised,
+        ...source.map((workspace): [string, MixedWorkspaceConfigType] => {
+          const config = configMap?.[workspace.name];
+          return [
+            workspace.name,
+            {
+              displayName: workspace.name,
+              order: workspace.num,
+              ...workspace,
+              ...config,
+            },
+          ];
+        }),
+      ]).values(),
+    ].sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 
     // remove entries that are in the wrong set
 
@@ -85,7 +81,8 @@ export const useSwayWorkspaces = (
             hasChildren: (representation?.length ?? 0) > 0,
             nodeKind,
             onClick: () => {
-              void sway.runCommand(`workspace ${name}`);
+              console.log("useSwayWorkspaces: onClick", { name });
+              void sway.runCommand(`workspace "${name}"`);
             },
           }),
         ),

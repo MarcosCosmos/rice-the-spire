@@ -22,20 +22,22 @@ import {
 } from "@rice-the-spire";
 import { createProviderGroup, type SystrayIcon } from "zebar";
 
-const providers = createProviderGroup({
-  glazewm: { type: "glazewm" },
-  cpu: { type: "cpu" },
-  battery: { type: "battery" },
-  memory: { type: "memory" },
-  weather: { type: "weather" },
-  media: { type: "media" },
-  audio: { type: "audio" },
-  disk: { type: "disk" },
-  network: { type: "network" },
-  systray: { type: "systray" },
-});
+let providers: ReturnType<typeof createProviderGroup> | undefined;
 
 const Widget = () => {
+  providers ??= createProviderGroup({
+    glazewm: { type: "glazewm" },
+    cpu: { type: "cpu" },
+    battery: { type: "battery" },
+    memory: { type: "memory" },
+    weather: { type: "weather" },
+    media: { type: "media" },
+    audio: { type: "audio" },
+    disk: { type: "disk" },
+    network: { type: "network" },
+    systray: { type: "systray" },
+  });
+
   const randomConfig = useRandomSpireConfig();
   const bindingModes: Record<string, SpGlazeWmBindingModeConfig> = {
     edit: {

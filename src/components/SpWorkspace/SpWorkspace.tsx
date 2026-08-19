@@ -14,6 +14,7 @@ import SpPower from "../SpPower";
  */
 export interface SpWorkspaceConfig {
   displayName?: string;
+  order?: number;
   nodeKind?: MapNodeKind;
 }
 

@@ -6,7 +6,7 @@ import {
 } from "./SpSwayBindingMode";
 
 export interface SpSwayBindingModesProps {
-  showAlways?: boolean;
+  showAll?: boolean;
   configMap?: Record<string, SpSwayBindingModeConfig>;
   fallbackIcon?: string;
 }
@@ -14,7 +14,7 @@ export interface SpSwayBindingModesProps {
 // todo: drop-shadow animations for wm controls
 
 export const SpSwayBindingModes = ({
-  showAlways,
+  showAll,
   configMap,
   fallbackIcon,
 }: SpSwayBindingModesProps) => {
@@ -22,7 +22,7 @@ export const SpSwayBindingModes = ({
   if (sway) {
     const resolvedEntries = [
       ...Object.keys(configMap ?? {}),
-      ...(showAlways ? sway.bindingModes : []),
+      ...(showAll ? sway.bindingModes : []),
     ].map((name): SpSwayBindingModeConfig & { name: string } => {
       const config = configMap?.[name];
       return {
@@ -39,7 +39,7 @@ export const SpSwayBindingModes = ({
             <SpSwayBindingMode
               key={name}
               name={name}
-              showAlways={showAlways}
+              showAlways={showAll}
               {...data}
             />
           )),

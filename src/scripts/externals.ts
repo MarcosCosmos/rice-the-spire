@@ -1,8 +1,6 @@
 import packageLock from "../../package-lock.json" with { type: "json" };
 type PackageName = keyof typeof packageLock.packages;
-const targets = Object.keys(packageLock.packages[""].dependencies).filter(
-  (x) => x !== "zebar",
-);
+const targets = Object.keys(packageLock.packages[""].dependencies);
 
 const commonImports = Object.fromEntries(
   targets.flatMap((name) => {
@@ -19,14 +17,18 @@ const commonImports = Object.fromEntries(
 export const prodImports = {
   ...commonImports,
   "@rice-the-spire": "./assets/rice-the-spire.js",
+  zebar:
+    "https://esm.sh/gh/MarcosCosmos/zebar@wayland-port/packages/client-api?1",
+  "zebar/":
+    "https://esm.sh/gh/MarcosCosmos/zebar@wayland-port/packages/client-api/?1",
 };
 
 export const devImports = {
   ...commonImports,
-  "@react-refresh": "http://127.0.0.1:5173/@react-refresh",
-  "@vite/client": "http://127.0.0.1:5173/@vite/client",
   "@rice-the-spire": "http://127.0.0.1:5173/src/index.ts",
-  "@rice-the-spire/widgets/": "http://127.0.0.1:5173/src/zebar/widgets/",
+  "@rice-the-spire/widgets/": "http://127.0.0.1:5173/src/zebar/widgets/?1",
+  "zebar/":
+    "https://esm.sh/gh/MarcosCosmos/zebar@wayland-port/packages/client-api/?1",
 };
 
 export const externalsRegex = new RegExp(

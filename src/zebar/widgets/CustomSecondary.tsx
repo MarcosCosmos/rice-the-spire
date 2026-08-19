@@ -15,13 +15,15 @@ import {
 } from "@rice-the-spire";
 import { createProviderGroup } from "zebar";
 
-const providers = createProviderGroup({
-  glazewm: { type: "glazewm" },
-  weather: { type: "weather" },
-  audio: { type: "audio" },
-});
+let providers: ReturnType<typeof createProviderGroup> | undefined;
 
 const Widget = () => {
+  providers ??= createProviderGroup({
+    glazewm: { type: "glazewm" },
+    weather: { type: "weather" },
+    audio: { type: "audio" },
+  });
+
   const randomConfig = useRandomSpireConfig();
   const bindingModes: Record<string, SpGlazeWmBindingModeConfig> = {
     edit: {

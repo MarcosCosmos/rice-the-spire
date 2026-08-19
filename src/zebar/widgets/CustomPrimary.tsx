@@ -17,18 +17,20 @@ import {
   type SpWorkspaceConfig,
 } from "@rice-the-spire";
 import { createProviderGroup } from "zebar";
-
-const providers = createProviderGroup({
-  sway: { type: "sway" },
-  cpu: { type: "cpu" },
-  battery: { type: "battery" },
-  memory: { type: "memory" },
-  weather: { type: "weather" },
-  disk: { type: "disk" },
-  network: { type: "network" },
-});
+console.log("zebar", createProviderGroup);
+let providers: ReturnType<typeof createProviderGroup> | undefined;
 
 const Widget = () => {
+  providers ??= createProviderGroup({
+    sway: { type: "sway" },
+    cpu: { type: "cpu" },
+    battery: { type: "battery" },
+    memory: { type: "memory" },
+    weather: { type: "weather" },
+    disk: { type: "disk" },
+    network: { type: "network" },
+  });
+
   const randomConfig = useRandomSpireConfig();
   const bindingModes: Record<string, SpSwayBindingModeConfig> = {
     edit: {
@@ -37,11 +39,11 @@ const Widget = () => {
     },
   };
   const workspaces: Record<string, SpWorkspaceConfig> = {
-    "6": { displayName: "6|code" },
-    "7": { displayName: "7|web" },
-    "8": {},
-    "9": { displayName: "9|what" },
-    "0": { displayName: "0|cord" },
+    "6": { displayName: "6|code", order: 6 },
+    "7": { displayName: "7|web", order: 7 },
+    "8": { order: 8 },
+    "9": { displayName: "9|what", order: 9 },
+    "0": { displayName: "0|cord", order: 10 },
   };
   // const trayPriorities = [
   //   "Zebar",
